@@ -14,8 +14,33 @@ int age = 0;
 //valid agerange?
 string exitCommand = "exit";
 
+//TODO time thresholds? MorningStart =
+//DayStart = 
+//Evening Start = 
+//NightStart = 
+const int morning = 6;
+const int day = 12;
+const int evening = 17;
+const int night = 22; //value implied.
+
+
 //ERROR MESSAGES
 //string errMessageAge = "Invalid input. Please try again.";
+
+//MESSAGES
+//Start
+
+//Nameprompt
+
+//ageprompt
+
+//TODO: Create message object containing messages? 
+//TODO: Sub category, snippet?
+string timedGreeting = "Greeting not found";
+string morningGreeting = "Good morning";
+string dayGreeting = "Good day";
+string eveningGreeting = "Good evening";
+string nightGreeting = "Good night";
 
 //OVERVIEW:
 // ProgramStart();
@@ -121,14 +146,42 @@ void SelectionChecker(string input)
             break;
     }
 }
-
+//Checktime should set the time related values needed for greet method. Actually, set the time related string.
 void CheckTime()
 {
     //This should be called via Greet();
+    var currentDateTime = DateTime.Now;
+    var hour = currentDateTime.Hour;
+    switch (hour) //Can I reorder this from morning to night?
+    {
+        case >night:
+            timedGreeting = nightGreeting;
+            break;
+        case >evening:
+            timedGreeting = eveningGreeting;
+            break;
+        case >day:
+            timedGreeting = dayGreeting;
+            break;
+        case >morning:
+            timedGreeting = morningGreeting;
+            break;
+        default:
+            timedGreeting = nightGreeting;
+            break;
+    }
 }
 void Greet()
 {
     //Consolewriteline greeting with custom modifiers including time.
+    //Checktime. Should it be gettime instead? Return what? have additional output? Maybe.
+
+    CheckTime();
+    string greeting = $"{timedGreeting}, {name}, aged {age}, at time of {DateTime.Now}";
+    Console.WriteLine(greeting); //The greeting message
+    Console.WriteLine("press enter to return to main menu");
+    ParseInput();
+    TryGetMainMenu();
 }
 //TODO: Replace readlines with this method.
 string ParseInput()

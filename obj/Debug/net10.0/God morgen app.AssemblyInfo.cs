@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("God morgen app")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+57b3a42c507f1073be76961e3e9d4f7e13ef2861")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+495dbea83bb43a4cfa4ac14ed818b8be0c3caab7")]
 [assembly: System.Reflection.AssemblyProductAttribute("God morgen app")]
 [assembly: System.Reflection.AssemblyTitleAttribute("God morgen app")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
