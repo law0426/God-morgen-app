@@ -9,7 +9,7 @@
 
 bool nameAdded = false;
 bool ageAdded = false;
-string name = null;
+string name = "Name not added yet.";
 int age = 0;
 //valid agerange?
 string exitCommand = "exit";
