@@ -134,7 +134,7 @@ void Greet()
 string ParseInput()
 {
     //should this Actually receive the console.readline? I think I want to see what happens when I don't.
-    string input = ParseInput();
+    string input = Console.ReadLine();
     if(input != null && input.Equals(exitCommand))
     {
         tryExit();
