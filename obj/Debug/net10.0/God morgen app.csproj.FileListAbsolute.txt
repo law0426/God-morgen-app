@@ -1,0 +1,14 @@
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\bin\Debug\net10.0\God morgen app.exe
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\bin\Debug\net10.0\God morgen app.deps.json
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\bin\Debug\net10.0\God morgen app.runtimeconfig.json
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\bin\Debug\net10.0\God morgen app.dll
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\bin\Debug\net10.0\God morgen app.pdb
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.AssemblyInfoInputs.cache
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.AssemblyInfo.cs
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.csproj.CoreCompileInputs.cache
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.dll
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\refint\God morgen app.dll
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.pdb
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\God morgen app.genruntimeconfig.cache
+C:\Users\Deltaker\Documents\kodehode\Oppgaver\God morgen app\obj\Debug\net10.0\ref\God morgen app.dll
