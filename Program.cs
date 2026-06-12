@@ -14,14 +14,7 @@ int age = 0;
 //valid agerange?
 string exitCommand = "exit";
 
-//TODO time thresholds? MorningStart =
-//DayStart = 
-//Evening Start = 
-//NightStart = 
-const int morning = 6;
-const int day = 12;
-const int evening = 17;
-const int night = 22; //value implied.
+
 
 
 //ERROR MESSAGES
@@ -35,12 +28,60 @@ const int night = 22; //value implied.
 //ageprompt
 
 //TODO: Create message object containing messages? 
-//TODO: Sub category, snippet?
+//TODO: Sub category, snippet? //Should I array these?
+//They could be listed - enumerator dictionary, with string return value.
+
+Dictionary<TOD, string> greetings = new Dictionary<TOD, string>
+{
+    {TOD.morning, "Good morning"},
+    {TOD.day, "Good day"},
+    {TOD.evening, "Good evening"},
+    {TOD.night, "Good night"}
+};
+Dictionary<AgeThresholds, string> ageComments = new Dictionary<AgeThresholds, string>
+{
+    {AgeThresholds.foetus, "I'm shocked your arms can reach the keyboard."},
+    {AgeThresholds.adult, "Hello, human of unnotable age."},
+    {AgeThresholds.midlifer, "How's the midlife crises going?"},
+    {AgeThresholds.elder, "ohoh! Death approaches!"},
+    {AgeThresholds.ancient, "You better make it to 100!"},
+    {AgeThresholds.centenial, "Damn, a real centenial!"},
+    {AgeThresholds.milenial, "Really? A Milennial?"}
+};
+
+//OLD: using TOD values instead.
+// const int morning = 6;
+// const int day = 12;
+// const int evening = 17;
+// const int night = 22; //value implied.
+//Wait, hold on, enum values ARE ints, so nvm the dictionary, hard set them to the values lol.
+
+// Dictionary<TOD, int> timesOfDay = new Dictionary<TOD, int>
+// {
+//     {TOD.morning, "Greeting not found"}
+//     {TOD.timed, "Greeting not found"}
+//     {TOD.timed, "Greeting not found"}
+//     {TOD.timed, "Greeting not found"}
+//     {TOD.timed, "Greeting not found"}
+// };
+
+
+
 string timedGreeting = "Greeting not found";
-string morningGreeting = "Good morning";
-string dayGreeting = "Good day";
-string eveningGreeting = "Good evening";
-string nightGreeting = "Good night";
+
+// string morningGreeting = "Good morning";
+// string dayGreeting = "Good day";
+// string eveningGreeting = "Good evening";
+// string nightGreeting = "Good night";
+
+// enum nickNames
+// {
+    
+// }
+
+//I've forgotten how enums work lol
+
+
 
 //OVERVIEW:
 // ProgramStart();
@@ -53,6 +94,7 @@ string nightGreeting = "Good night";
 // ParseInput(); //Canibalize readline. if it contains "exit" at any point, GIT OUT.
 
 ProgramStart();
+
 
 void ProgramStart()
 {
@@ -85,6 +127,7 @@ void PromptForAge()
         {
             age = result;
             ageAdded = true;
+            ParseForAge(age);
         }
         else InvalidInputMessage();
     }
@@ -154,20 +197,20 @@ void CheckTime()
     var hour = currentDateTime.Hour;
     switch (hour) //Can I reorder this from morning to night?
     {
-        case >night:
-            timedGreeting = nightGreeting;
+        case >((int)TOD.night):
+            timedGreeting = greetings[TOD.night];
             break;
-        case >evening:
-            timedGreeting = eveningGreeting;
+        case >((int)TOD.evening):
+            timedGreeting = greetings[TOD.evening];
             break;
-        case >day:
-            timedGreeting = dayGreeting;
+        case >((int)TOD.day):
+            timedGreeting = greetings[TOD.day];
             break;
-        case >morning:
-            timedGreeting = morningGreeting;
+        case >((int)TOD.morning):
+            timedGreeting = greetings[TOD.morning];
             break;
         default:
-            timedGreeting = nightGreeting;
+            timedGreeting = greetings[TOD.night];
             break;
     }
 }
@@ -195,9 +238,100 @@ string ParseInput()
     }
     else return input;
 }
+void ParseForAge(int age)
+{
+    //if age is between certain values, console writeline. Actually, I hate how clunky that is. New method!
+    switch (age)
+    {
+        case < (int)AgeThresholds.foetus:
+            Write(ageComments[AgeThresholds.foetus]);
+            break;
+        case < (int)AgeThresholds.adult:
+            Write(ageComments[AgeThresholds.adult]);
+            break;
+        case < (int)AgeThresholds.midlifer:
+            Write(ageComments[AgeThresholds.midlifer]);
+            break;
+        case < (int)AgeThresholds.elder:
+            Write(ageComments[AgeThresholds.elder]);
+            break;
+        case >= (int)AgeThresholds.centenial and < (int)AgeThresholds.milenial:
+            Write(ageComments[AgeThresholds.centenial]);
+            break;
+        case >= (int)AgeThresholds.milenial:
+            Write(ageComments[AgeThresholds.milenial]);
+            break;
+        default:
+            Write("that age ain't real!");
+            break;
+    }
+    ParseInput();
+}
+//quicker to type than console.writeline lol
+void Write(string text)
+{
+    Console.WriteLine(text);
+}
+
 void tryExit()
 {
     Console.WriteLine("The application will now shut down.");
     Console.ReadLine();
     //Environment.Exit(); ??
 }
+
+//The enum goes here? Really?
+//TOD = Time of Day.
+enum TOD
+{
+    // timed,
+    morning = 6,
+    day = 12,
+    evening = 17,
+    night = 22
+}
+
+//UP to values.
+enum AgeThresholds
+{
+    foetus = 17,
+    adult = 30,
+    midlifer = 55,
+    elder = 80,
+    ancient = 99,
+    centenial = 100,
+    milenial = 1000
+}
+
+
+/*Notes:
+state flow too manual Should probably have a way to clearly see how user navigates menus.
+maybe switch cases within each? Return values from methods deciding path?
+it'd be nice to just have the flow be immediately apparent in a single method, but deviation seems inevitable.
+
+Could make it extra personable by including season, yes. Could it check weather?
+Make comment on age.
+<18
+I'm surprised your arms are long enough to reach the keyboard
+<30
+well have a load'a this whippersnapper
+<55
+How's the back?
+<90
+have the sunsets started calling out to you, yet?
+<100
+You better make it to 100
+>=100
+Oh, a centenial, are we?
+>=1000
+Now THAT'S a milenial.
+
+nicknames?
+foetus,
+average-ass human,
+mid-lifer,
+post-lifer,
+
+
+
+*/
